@@ -129,6 +129,39 @@
       min-width: 14px;
       text-align: center;
     }
+
+    /* ----- Falling bulbs ----- */
+
+    /* falling bulbs */
+    .bulb {
+      position: fixed;
+      top: -40px;
+      z-index: 50;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff9, transparent 35%), var(--c);
+      animation: fall var(--t) linear forwards;
+    }
+
+    .bulb::before { /* little gold cap */
+      content: "";
+      position: absolute;
+      top: -22%;
+      left: 50%;
+      width: 34%;
+      height: 24%;
+      transform: translateX(-50%);
+      background: #d9b44a;
+      border-radius: 2px;
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), calc(100vh + 80px), 0) rotate(var(--spin)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -184,6 +217,25 @@
       .catch(() => {
         document.getElementById('visitor-count').innerHTML = '<span>?</span>';
       });
+
+    /* ----- Falling bulbs ----- */
+    const colors = ['#e53935', '#43a047', '#fdd835', '#1e88e5', '#ec407a', '#ff9800'];
+
+    // falling bulbs
+    function dropBulb() {
+      const b = document.createElement('div');
+      const size = 12 + Math.random() * 16;
+      b.className = 'bulb';
+      b.style.width = b.style.height = size + 'px';
+      b.style.left = Math.random() * 100 + 'vw';
+      b.style.setProperty('--c', colors[Math.floor(Math.random() * colors.length)]);
+      b.style.setProperty('--t', (6 + Math.random() * 6).toFixed(1) + 's');
+      b.style.setProperty('--drift', (Math.random() * 160 - 80).toFixed(0) + 'px');
+      b.style.setProperty('--spin', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      b.addEventListener('animationend', () => b.remove());
+      document.body.appendChild(b);
+    }
+    setInterval(dropBulb, 450);
   </script>
 </body>
 </html>
